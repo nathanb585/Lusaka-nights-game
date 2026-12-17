@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lusaka Nights</title>
+<style>
+body{background:#111;color:white;font-family:Arial;text-align:center;padding:20px}
+.box{background:#222;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+button{background:#ffcc00;border:none;padding:15px;width:100%;margin:8px 0;border-radius:10px;font-size:16px;font-weight:bold}
+h1{color:#ffcc00}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🌙 LUSAKA NIGHTS</h1>
+<p id="story">You are Gift in Kamwala. It's 11pm. You have K50. MiFi at 2%. You need to get home to Chilenje.<br><br>A bus is leaving! A stranger says: "Boss, K40 I take you home fast."</p>
+<p id="money">💰 Money: K50 | ❤️ Health: 100</p>
+<div id="buttons">
+<button onclick="choose(1)">🚌 Jump on Bus - K20</button>
+<button onclick="choose(2)">🚗 Go With Stranger - K40</button>
+<button onclick="choose(3)">🚶 Walk Home - Free</button>
+</div>
+<button onclick="location.reload()" style="background:#444;color:white">🔄 Play Again</button>
+<p>Made by Gift Nathan</p>
+</div>
+<script>
+let money=50, health=100;
+function choose(c){
+let s=document.getElementById("story");
+let m=document.getElementById("money");
+if(c==1){money-=20; s.innerHTML="You jump on the packed bus. It's safe! You reach home at 12am.<br><br><b>YOU WIN! 🏆</b>";}
+if(c==2){money-=40; health-=20; s.innerHTML="Stranger drives fast... drops you 2 streets away. You run home in the dark.<br><br>You survive but lost money!";}
+if(c==3){health-=10; s.innerHTML="Dogs chase you in Kamwala! You run all the way home. You save all money!<br><br><b>YOU WIN! 🏆</b>";}
+m.innerHTML="💰 Money: K"+money+" | ❤️ Health: "+health;
+document.getElementById("buttons").innerHTML="";
+}
+</script>
+</body>
+</html>
